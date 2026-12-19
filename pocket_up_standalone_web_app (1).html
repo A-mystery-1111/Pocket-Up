@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pocket Up — Gamified First-Steps Finance Coach</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            brand: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+            },
+            accent: {
+              400: '#fbbf24',
+              500: '#f59e0b',
+              600: '#ea580c',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased">
+
+  <!-- App Root -->
+  <div id="app" class="min-h-screen flex">
+    <!-- Persistent Left Sidebar -->
+    <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 w-[260px] bg-white border-r border-slate-200 flex flex-col justify-between transition-transform duration-300 lg:static lg:translate-x-0 -translate-x-full">
+      <div>
+        <!-- Logo -->
+        <div class="h-16 px-5 flex items-center justify-between border-b border-slate-100">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-600 to-emerald-500 text-white flex items-center justify-center shadow-md shadow-emerald-600/20">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18L9 11.25l4.306 4.307a11.95 11.95 0 015.814-5.519l2.74-1.22m0 0l-5.94-2.28m5.94 2.28l-2.28 5.941"/></svg>
+            </div>
+            <div>
+              <p class="font-extrabold text-base tracking-tight leading-none text-slate-900">Pocket Up</p>
+              <p class="text-[10px] font-semibold text-emerald-600 mt-0.5">Start Small. Learn Safe. Grow Early.</p>
+            </div>
+          </div>
+          <button onclick="toggleMobileMenu(false)" class="lg:hidden p-1 text-slate-400 hover:text-slate-700">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <nav id="sidebar-nav" class="p-4 space-y-1.5"></nav>
+      </div>
+
+      <!-- Bottom User Card & Co-Pilot Badge -->
+      <div class="p-4 border-t border-slate-100 space-y-2.5">
+        <div class="bg-amber-50 border border-amber-200 rounded-xl p-2.5 flex items-center gap-2">
+          <div class="w-7 h-7 rounded-lg bg-amber-500 text-white flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z"/></svg>
+          </div>
+          <div class="min-w-0">
+            <p class="text-[11px] font-bold text-amber-900 leading-tight">B2B & Parent Co-Pilot</p>
+            <p class="text-[9px] text-amber-700 truncate">Campus & family mode active</p>
+          </div>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-3 flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-full bg-emerald-600 text-white font-extrabold text-xs flex items-center justify-center shrink-0">AS</div>
+          <div class="min-w-0 flex-1">
+            <p class="text-xs font-extrabold text-slate-900 truncate">Aarav Sharma</p>
+            <p id="sidebar-user-level" class="text-[10px] font-semibold text-emerald-700 truncate">Level 2 Saver</p>
+          </div>
+        </div>
+        <p class="text-[9px] text-center text-slate-400">Team Ideabaz · Aloma Costa & Mohit Talaulikar</p>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Header Bar -->
+      <header class="h-16 bg-white border-b border-slate-200 px-4 lg:px-8 flex items-center justify-between sticky top-0 z-30">
+        <div class="flex items-center gap-3">
+          <button onclick="toggleMobileMenu(true)" class="lg:hidden p-2 rounded-xl bg-slate-100 text-slate-700">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/></svg>
+          </button>
+          <h1 id="header-title" class="text-sm sm:text-base font-extrabold text-slate-900">Dashboard</h1>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-3">
+          <!-- Streak Pill -->
+          <div class="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full bg-amber-50 border border-amber-200 text-amber-700 text-[11px] sm:text-xs font-extrabold">
+            <span>🔥</span>
+            <span id="header-streak">12-Day Streak</span>
+          </div>
+          <!-- Cash Balance -->
+          <div class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-extrabold">
+            <span>💰</span>
+            <span id="header-cash">₹10,000</span>
+          </div>
+          <!-- XP -->
+          <div class="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-100 border border-slate-200 text-slate-700 text-xs font-extrabold">
+            <span>⚡</span>
+            <span id="header-xp">450 XP</span>
+          </div>
+          <!-- Pro Button -->
+          <button onclick="openProModal(true)" class="px-3 sm:px-3.5 py-1.5 rounded-full bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white text-[11px] sm:text-xs font-extrabold shadow-sm transition">
+            👑 Upgrade to Pro <span class="hidden sm:inline">(₹99/mo)</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Workspace -->
+      <main id="main-content" class="flex-1 p-4 lg:p-8 max-w-[1500px] w-full mx-auto"></main>
+    </div>
+  </div>
+
+  <!-- Upgrade to Pro Modal -->
+  <div id="pro-modal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-100">
+      <div class="flex items-start justify-between mb-4">
+        <div>
+          <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-extrabold uppercase tracking-wider">Pocket Up Pro</span>
+          <h2 class="text-xl font-extrabold text-slate-900 mt-1.5">Level up for ₹99/month</h2>
+          <p class="text-xs text-slate-500">Built for students, first-time earners & families.</p>
+        </div>
+        <button onclick="openProModal(false)" class="p-1.5 rounded-full bg-slate-100 text-slate-500 hover:text-slate-800">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <ul class="space-y-2.5 my-5 text-xs text-slate-700">
+        <li class="flex items-start gap-2.5"><span class="text-emerald-600 font-bold">✓</span> <span><strong>Unlimited AI Scam Scans</strong> — Real-time WhatsApp, SMS & Telegram link checks</span></li>
+        <li class="flex items-start gap-2.5"><span class="text-emerald-600 font-bold">✓</span> <span><strong>Private Squad Leagues</strong> — Host college fest & E-Cell paper-trading tournaments</span></li>
+        <li class="flex items-start gap-2.5"><span class="text-emerald-600 font-bold">✓</span> <span><strong>Parent Co-Pilot</strong> — Enable 1:1 co-match rewards for First ₹500 Saved</span></li>
+        <li class="flex items-start gap-2.5"><span class="text-emerald-600 font-bold">✓</span> <span><strong>Regional Language Mode</strong> — Hindi, Marathi, Konkani & Tamil (Coming Soon)</span></li>
+      </ul>
+
+      <button onclick="openProModal(false); showToast('Pro trial preview activated! Enjoy unlimited demo access ✨', 'reward');" class="w-full py-3 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white font-extrabold text-sm shadow-md transition">
+        Start Free 7-Day Preview
+      </button>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 space-y-2 max-w-sm pointer-events-none"></div>
+
+  <script>
+    // =========================================================
+    // 1. STATE & LOCALSTORAGE PERSISTENCE
+    // =========================================================
+    const STORAGE_KEY = 'pocket_up_state_v1';
+
+    const DEFAULT_ASSETS = [
+      { id: 'nifty50', symbol: 'NIFTY50', name: 'NIFTY 50 ETF', type: 'Index ETF', price: 245, changePct: 1.24, history: [232, 235, 234, 239, 241, 243, 245] },
+      { id: 'midcap', symbol: 'MIDCAP', name: 'Nifty Midcap Fund', type: 'Mutual Fund', price: 162, changePct: 2.15, history: [148, 151, 154, 152, 157, 159, 162] },
+      { id: 'bluechip', symbol: 'BLUETECH', name: 'Bluechip Tech', type: 'Equity', price: 1540, changePct: -0.68, history: [1580, 1572, 1560, 1565, 1552, 1550, 1540] },
+      { id: 'gold', symbol: 'GOLDETF', name: 'Gold ETF', type: 'Commodity', price: 74, changePct: 0.52, history: [70, 71, 71.2, 72, 72.8, 73.5, 74] },
+      { id: 'green', symbol: 'GREENPWR', name: 'Green Energy Stock', type: 'Equity', price: 318, changePct: 3.12, history: [285, 290, 296, 302, 308, 310, 318] }
+    ];
+
+    const DEFAULT_STATE = {
+      activeTab: 'dashboard',
+      xp: 450,
+      streak: 12,
+      cash: 10000,
+      savedViaRegret: 1850,
+      missions: [
+        { id: 'm1', title: 'Skip 1 impulse craving using Regret-o-Meter', xp: 30, done: false },
+        { id: 'm2', title: 'Complete a Financial Decision Challenge', xp: 50, done: true },
+        { id: 'm3', title: 'Place a risk-free trade in Market Simulator', xp: 25, done: false },
+        { id: 'm4', title: 'Scan a suspicious tip in Scam Scanner', xp: 20, done: false }
+      ],
+      wishlists: [
+        { id: 1, title: 'New Headphones', target: 4500, saved: 1650, emoji: '🎧' },
+        { id: 2, title: 'Goa Trip Fund', target: 15000, saved: 3200, emoji: '🏖️' },
+        { id: 3, title: 'First Real SIP', target: 500, saved: 350, emoji: '🚀' }
+      ],
+      completedChallenges: {},
+      selectedAnswers: {},
+      holdings: {
+        nifty50: { qty: 8, avgPrice: 238 },
+        gold: { qty: 20, avgPrice: 71 }
+      },
+      assets: JSON.parse(JSON.stringify(DEFAULT_ASSETS)),
+      selectedAssetId: 'nifty50',
+      orderType: 'buy',
+      orderInputMode: 'amount', // 'amount' or 'qty'
+      orderValue: 1000,
+      regret: {
+        item: 'Coffee & Snacks',
+        amount: 250,
+        frequency: 'weekly',
+        years: 10,
+        rate: 12
+      },
+      leaderboardSort: { key: 'roi', dir: 'desc' },
+      leaderboardSearch: '',
+      activities: [
+        { text: 'Completed "Telegram Tip Trap" challenge', meta: '+50 XP · Today', color: 'emerald' },
+        { text: 'Saved ₹250 to Goa Trip Fund', meta: 'Regret-o-Meter · Yesterday', color: 'amber' },
+        { text: 'Bought 8 units of NIFTY50 ETF', meta: 'Simulator · 2 days ago', color: 'slate' }
+      ],
+      chatMessages: [
+        { sender: 'bot', text: 'Hey Aarav! 👋 I’m your Pocket Up AI Money Buddy. Ask me about starting a ₹100 SIP, compounding, or budgeting your pocket money — or paste a suspicious tip in the Scam Scanner!' }
+      ],
+      scamText: '',
+      scamResult: null
+    };
+
+    const CHALLENGES = [
+      {
+        id: 'ch1',
+        category: 'Scam Awareness',
+        xp: 60,
+        title: 'Guaranteed 30% F&O Telegram Tip',
+        scenario: 'A random Telegram group promises "30% guaranteed returns in 5 days" if you pay ₹999 for VIP calls. What do you do?',
+        options: [
+          { id: 'a', text: 'Join with ₹1,000 to test it', correct: false, explanation: 'Scammers often fake winning screenshots. SEBI-registered advisors never promise guaranteed returns.' },
+          { id: 'b', text: 'Block & report the group immediately', correct: true, explanation: 'Smart move! Over 90% of individual F&O traders lose money. Reporting protects you and your squad.' },
+          { id: 'c', text: 'Share it with college friends to split ₹999', correct: false, explanation: 'Splitting the fee only spreads the risk. Always verify SEBI registration first.' }
+        ]
+      },
+      {
+        id: 'ch2',
+        category: 'Smart Budgeting',
+        xp: 50,
+        title: '₹3,000 Pocket Money Weekend',
+        scenario: 'You received ₹3,000 for the month. Friends invite you to a ₹2,500 concert & dinner tonight. Best approach?',
+        options: [
+          { id: 'a', text: 'Use 50/30/20: Save ₹600, keep ₹1,500 essentials, spend ₹900 guilt-free', correct: true, explanation: 'Balanced habits win! You still enjoy life without going broke or borrowing later.' },
+          { id: 'b', text: 'Spend ₹2,500 tonight and borrow later', correct: false, explanation: 'Impulse spending leads to stress and debt cycles. Pay your future self first!' }
+        ]
+      },
+      {
+        id: 'ch3',
+        category: 'Credit Trap',
+        xp: 55,
+        title: '0% BNPL Sneakers Offer',
+        scenario: 'You see sneakers for ₹3,600 with "0% Buy Now Pay Later" over 3 months, but a ₹500 late fee if missed.',
+        options: [
+          { id: 'a', text: 'Buy now on BNPL before the sale ends', correct: false, explanation: 'BNPL nudges overspending. One missed date triggers hefty penalties and hurts your credit score.' },
+          { id: 'b', text: 'Use the 48-hour rule & save in a Wishlist Goal', correct: true, explanation: 'Cooling off for 48 hours defeats impulse cravings and keeps you 100% debt-free!' }
+        ]
+      }
+    ];
+
+    const SQUADS = [
+      { name: 'BITS Alpha Compounders', college: 'BITS Pilani Goa', roi: 16.4, streak: 21, members: 14 },
+      { name: 'Ideabaz Bulls (You)', college: 'E-Cell Goa', roi: 12.8, streak: 12, members: 8, isUser: true },
+      { name: 'Chai & SIP Club', college: 'GEC Farmagudi', roi: 9.6, streak: 16, members: 18 },
+      { name: 'No-Impulse Ninjas', college: 'St. Xavier’s Mapusa', roi: 7.4, streak: 9, members: 11 },
+      { name: 'Hostel HNI Squad', college: 'Don Bosco Fatorda', roi: 5.2, streak: 7, members: 9 },
+      { name: 'Mumbai FinTech Crew', college: 'NMIMS Mumbai', roi: 14.1, streak: 19, members: 22 }
+    ];
+
+    const SAMPLE_SCAMS = [
+      {
+        label: 'Guaranteed 30% F&O Telegram Tip',
+        text: 'URGENT!! Join our VIP Telegram channel for GUARANTEED 30% returns in 7 days on BankNifty F&O! Only ₹999 entry fee. 100% sure-shot jackpot calls. DM now!'
+      },
+      {
+        label: 'KYC Blocked Click Link',
+        text: 'Dear Customer, your bank account & UPI will be BLOCKED today. Update your PAN KYC immediately by clicking http://bit.ly/urgent-kyc or share your OTP.'
+      },
+      {
+        label: 'Part-Time YouTube Job',
+        text: 'Earn ₹3,000 daily from home just by liking YouTube videos! Send ₹1,500 refundable registration deposit on WhatsApp to activate.'
+      }
+    ];
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        return { ...JSON.parse(JSON.stringify(DEFAULT_STATE)), ...JSON.parse(raw) };
+      } catch {
+        return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn('Could not save state', e);
+      }
+    }
+
+    // =========================================================
+    // 2. HELPERS
+    // =========================================================
+    const fmtINR = (n) => new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(Math.round(n || 0));
+    const fmtCompact = (n) => {
+      if (n >= 10000000) return '₹' + (n / 10000000).toFixed(2) + ' Cr';
+      if (n >= 100000) return '₹' + (n / 100000).toFixed(2) + ' Lakh';
+      return fmtINR(n);
+    };
+
+    function showToast(msg, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const div = document.createElement('div');
+      const bg = type === 'reward'
+        ? 'bg-gradient-to-r from-amber-500 to-orange-500 text-white'
+        : type === 'info'
+        ? 'bg-slate-900 text-white'
+        : 'bg-emerald-600 text-white';
+      div.className = `${bg} px-4 py-3 rounded-2xl text-xs font-bold shadow-xl transition-all duration-300`;
+      div.textContent = msg;
+      container.appendChild(div);
+      setTimeout(() => {
+        div.style.opacity = '0';
+        setTimeout(() => div.remove(), 300);
+      }, 3000);
+    }
+
+    function toggleMobileMenu(open) {
+      const sb = document.getElementById('sidebar');
+      sb.classList.toggle('-translate-x-full', !open);
+    }
+
+    function openProModal(open) {
+      document.getElementById('pro-modal').classList.toggle('hidden', !open);
+    }
+
+    function addActivity(text, meta, color = 'emerald') {
+      state.activities.unshift({ text, meta, color });
+      if (state.activities.length > 5) state.activities.pop();
+    }
+
+    function getPortfolioStats() {
+      let currentValue = 0;
+      let invested = 0;
+      Object.entries(state.holdings).forEach(([id, pos]) => {
+        const asset = state.assets.find(a => a.id === id);
+        if (asset && pos.qty > 0) {
+          currentValue += asset.price * pos.qty;
+          invested += pos.avgPrice * pos.qty;
+        }
+      });
+      const pnl = currentValue - invested;
+      return { currentValue, invested, pnl, netWorth: state.cash + currentValue };
+    }
+
+    function getLevelInfo() {
+      const level = Math.floor(state.xp / 250) + 1;
+      const names = ['Impulse Breaker', 'Habit Builder', 'Paper Trader', 'First ₹100 SIP'];
+      const label = names[Math.min(level - 1, names.length - 1)];
+      return { level, label, xpInLevel: state.xp % 250, pct: ((state.xp % 250) / 250) * 100 };
+    }
+
+    function sparklineSVG(data, color) {
+      const w = 72, h = 24;
+      const min = Math.min(...data), max = Math.max(...data), range = max - min || 1;
+      const pts = data.map((d, i) => `${(i / (data.length - 1)) * w},${h - 3 - ((d - min) / range) * (h - 6)}`).join(' ');
+      return `<svg width="${w}" height="${h}" class="overflow-visible"><polyline fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="${pts}"/></svg>`;
+    }
+
+    // =========================================================
+    // 3. NAVIGATION & SHELL RENDER
+    // =========================================================
+    const TABS = [
+      { id: 'dashboard', label: 'Dashboard', icon: 'M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6' },
+      { id: 'regret', label: 'Regret-o-Meter', icon: 'M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z' },
+      { id: 'challenges', label: 'Challenges & Squads', icon: 'M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z' },
+      { id: 'simulator', label: 'Market Simulator', icon: 'M13 7h8m0 0v8m0-8l-8 8-4-4-6 6' },
+      { id: 'ai', label: 'AI Buddy & Scam Scan', icon: 'M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z' }
+    ];
+
+    function switchTab(id) {
+      state.activeTab = id;
+      saveState();
+      toggleMobileMenu(false);
+      render();
+    }
+
+    function renderHeaderAndSidebar() {
+      const nav = document.getElementById('sidebar-nav');
+      nav.innerHTML = TABS.map(t => {
+        const active = state.activeTab === t.id;
+        return `
+          <button onclick="switchTab('${t.id}')" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold transition ${active ? 'bg-emerald-50 text-emerald-700 border border-emerald-200/70 shadow-sm' : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900 border border-transparent'}">
+            <svg class="w-4 h-4 ${active ? 'text-emerald-600' : 'text-slate-400'}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="${t.icon}"/></svg>
+            ${t.label}
+          </button>
+        `;
+      }).join('');
+
+      const tabObj = TABS.find(t => t.id === state.activeTab) || TABS[0];
+      document.getElementById('header-title').textContent = tabObj.label;
+      document.getElementById('header-streak').textContent = `${state.streak}-Day Streak`;
+      document.getElementById('header-cash').textContent = fmtINR(state.cash);
+      document.getElementById('header-xp').textContent = `${state.xp} XP`;
+      const lvl = getLevelInfo();
+      document.getElementById('sidebar-user-level').textContent = `Level ${lvl.level} ${lvl.label}`;
+    }
+
+    // =========================================================
+    // 4. VIEW RENDERERS
+    // =========================================================
+    function renderDashboard() {
+      const stats = getPortfolioStats();
+      const lvl = getLevelInfo();
+      return `
+        <div class="space-y-6">
+          <!-- Hero + 4-Level Path -->
+          <div class="bg-gradient-to-r from-slate-900 via-slate-800 to-emerald-950 text-white rounded-3xl p-6 lg:p-8 shadow-lg">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+              <div>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-[11px] font-bold mb-2">
+                  ✨ 5-Minute-A-Day Finance Coach
+                </span>
+                <h2 class="text-2xl lg:text-3xl font-extrabold tracking-tight">Welcome back, Aarav!</h2>
+                <p class="text-slate-300 text-sm mt-1">You’re on a <strong class="text-amber-400">${state.streak}-day streak</strong>. Keep skipping impulses and practicing risk-free.</p>
+              </div>
+              <div class="flex gap-2.5 shrink-0">
+                <button onclick="switchTab('regret')" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold border border-white/15 transition">Regret-o-Meter</button>
+                <button onclick="switchTab('simulator')" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold transition">Practice Trading →</button>
+              </div>
+            </div>
+
+            <div class="mt-6 pt-6 border-t border-white/10">
+              <div class="flex justify-between text-xs text-slate-300 font-semibold mb-3">
+                <span>4-Level Wealth Learning Path</span>
+                <span class="text-emerald-400">Level ${lvl.level} · ${lvl.xpInLevel}/250 XP to next</span>
+              </div>
+              <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+                ${[
+                  { n: 1, title: 'Impulse Breaker', desc: 'Track cravings' },
+                  { n: 2, title: 'Habit Builder', desc: 'Daily 5-min streak' },
+                  { n: 3, title: 'Paper Trader', desc: 'Grow ₹10,000 virtual' },
+                  { n: 4, title: 'First ₹100 SIP', desc: 'Graduate to real' }
+                ].map(s => {
+                  const done = lvl.level > s.n;
+                  const active = lvl.level === s.n;
+                  return `
+                    <div class="p-3 rounded-2xl border ${done ? 'bg-emerald-500/15 border-emerald-400/30' : active ? 'bg-amber-500/15 border-amber-400/50' : 'bg-white/5 border-white/10 opacity-60'}">
+                      <p class="text-xs font-extrabold ${done ? 'text-emerald-300' : active ? 'text-amber-300' : 'text-slate-300'}">${done ? '✓' : 'L' + s.n} · ${s.title}</p>
+                      <p class="text-[11px] text-slate-300 mt-0.5">${s.desc}</p>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          </div>
+
+          <!-- 4 KPI Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+            <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm">
+              <p class="text-xs font-semibold text-slate-500">Virtual Net Worth</p>
+              <p class="text-2xl font-extrabold text-slate-900 mt-1">${fmtINR(stats.netWorth)}</p>
+              <p class="text-xs font-bold mt-1 ${stats.pnl >= 0 ? 'text-emerald-600' : 'text-orange-600'}">${stats.pnl >= 0 ? '+' : ''}${fmtINR(stats.pnl)} unrealized P&L</p>
+            </div>
+            <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm">
+              <p class="text-xs font-semibold text-slate-500">Saved via Regret-o-Meter</p>
+              <p class="text-2xl font-extrabold text-slate-900 mt-1">${fmtINR(state.savedViaRegret)}</p>
+              <p class="text-xs font-bold text-emerald-600 mt-1">Compounds to ${fmtCompact(state.savedViaRegret * 3.1)} in 10Y</p>
+            </div>
+            <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm">
+              <p class="text-xs font-semibold text-slate-500">Current Streak</p>
+              <p class="text-2xl font-extrabold text-slate-900 mt-1">${state.streak} Days 🔥</p>
+              <p class="text-xs font-bold text-amber-600 mt-1">Voucher progress active</p>
+            </div>
+            <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm">
+              <p class="text-xs font-semibold text-slate-500">Squad Rank</p>
+              <p class="text-2xl font-extrabold text-slate-900 mt-1">#2 / 6</p>
+              <p class="text-xs font-bold text-emerald-600 mt-1">Ideabaz Bulls · E-Cell Goa</p>
+            </div>
+          </div>
+
+          <!-- Missions + Wishlists & Activity -->
+          <div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
+            <div class="xl:col-span-6 bg-white rounded-3xl p-6 border border-slate-200/80 shadow-sm">
+              <h3 class="text-base font-extrabold text-slate-900 mb-4">Daily 5-Minute Missions</h3>
+              <div class="space-y-2.5">
+                ${state.missions.map(m => `
+                  <label onclick="toggleMission('${m.id}')" class="flex items-center justify-between p-3 rounded-2xl border cursor-pointer transition ${m.done ? 'bg-emerald-50 border-emerald-200' : 'bg-slate-50 border-slate-200/80 hover:bg-slate-100'}">
+                    <div class="flex items-center gap-3">
+                      <span class="w-5 h-5 rounded-md flex items-center justify-center text-xs font-bold ${m.done ? 'bg-emerald-600 text-white' : 'bg-white border border-slate-300'}">${m.done ? '✓' : ''}</span>
+                      <span class="text-xs font-semibold ${m.done ? 'line-through text-slate-500' : 'text-slate-800'}">${m.title}</span>
+                    </div>
+                    <span class="text-[11px] font-extrabold text-amber-600">+${m.xp} XP</span>
+                  </label>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="xl:col-span-6 space-y-6">
+              <div class="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-sm">
+                <div class="flex items-center justify-between mb-3">
+                  <h3 class="text-base font-extrabold text-slate-900">Active Wishlists</h3>
+                  <button onclick="switchTab('regret')" class="text-xs font-bold text-emerald-600 hover:underline">Manage →</button>
+                </div>
+                <div class="space-y-3">
+                  ${state.wishlists.slice(0, 3).map(w => {
+                    const pct = Math.min(100, Math.round((w.saved / w.target) * 100));
+                    return `
+                      <div>
+                        <div class="flex justify-between text-xs mb-1">
+                          <span class="font-bold text-slate-800">${w.emoji} ${w.title}</span>
+                          <span class="font-extrabold text-emerald-600">${fmtINR(w.saved)} / ${fmtINR(w.target)}</span>
+                        </div>
+                        <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                          <div class="h-full bg-emerald-500 rounded-full" style="width:${pct}%"></div>
+                        </div>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+
+              <div class="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-sm">
+                <h3 class="text-base font-extrabold text-slate-900 mb-3">Recent Activity</h3>
+                <div class="space-y-2.5">
+                  ${state.activities.map(a => `
+                    <div class="flex items-center justify-between text-xs border-b border-slate-100 pb-2 last:border-0 last:pb-0">
+                      <span class="font-semibold text-slate-700">${a.text}</span>
+                      <span class="text-[10px] font-bold text-slate-400 shrink-0 ml-2">${a.meta}</span>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleMission(id) {
+      const m = state.missions.find(x => x.id === id);
+      if (!m) return;
+      m.done = !m.done;
+      if (m.done) {
+        state.xp += m.xp;
+        addActivity(`Completed mission: ${m.title}`, `+${m.xp} XP · Now`, 'emerald');
+        showToast(`Mission done! +${m.xp} XP earned 🔥`);
+      }
+      saveState();
+      render();
+    }
+
+    function calcRegret() {
+      const { amount, frequency, years, rate } = state.regret;
+      const r = rate / 100 / 12;
+      const n = years * 12;
+      if (frequency === 'one-time') {
+        const fv = amount * Math.pow(1 + rate / 100, years);
+        return { invested: amount, fv, gain: fv - amount };
+      }
+      const monthly = frequency === 'weekly' ? (amount * 52) / 12 : amount;
+      const invested = monthly * n;
+      const fv = r === 0 ? invested : monthly * ((Math.pow(1 + r, n) - 1) / r) * (1 + r);
+      return { invested, fv, gain: fv - invested };
+    }
+
+    function renderRegret() {
+      const { item, amount, frequency, years, rate } = state.regret;
+      const res = calcRegret();
+      const invPct = Math.max(10, Math.round((res.invested / res.fv) * 100));
+
+      return `
+        <div class="space-y-6">
+          <div>
+            <h2 class="text-2xl font-extrabold text-slate-900">Regret-o-Meter & Wishlists</h2>
+            <p class="text-sm text-slate-500">See how everyday impulse spends compound if invested early.</p>
+          </div>
+
+          <div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
+            <!-- Calculator Inputs -->
+            <div class="xl:col-span-5 bg-white rounded-3xl p-6 border border-slate-200/80 shadow-sm space-y-4">
+              <div class="flex flex-wrap gap-2">
+                ${[
+                  { l: 'Coffee & Snacks', a: 250, f: 'weekly' },
+                  { l: 'Sneakers', a: 3500, f: 'one-time' },
+                  { l: 'Food Delivery', a: 450, f: 'weekly' },
+                  { l: 'OTT Bundle', a: 499, f: 'monthly' }
+                ].map(p => `<button onclick="setRegretPreset('${p.l}', ${p.a}, '${p.f}')" class="px-3 py-1.5 rounded-xl text-xs font-bold border ${item === p.l ? 'bg-emerald-50 border-emerald-500 text-emerald-700' : 'bg-slate-50 border-slate-200 text-slate-600'}">${p.l}</button>`).join('')}
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="text-xs font-bold text-slate-600 block mb-1">Impulse Item</label>
+                  <input type="text" value="${item}" onchange="updateRegret('item', this.value)" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-bold focus:outline-none focus:border-emerald-500" />
+                </div>
+                <div>
+                  <label class="text-xs font-bold text-slate-600 block mb-1">Amount (₹)</label>
+                  <input type="number" min="10" value="${amount}" onchange="updateRegret('amount', Number(this.value))" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-extrabold focus:outline-none focus:border-emerald-500" />
+                </div>
+              </div>
+
+              <div>
+                <label class="text-xs font-bold text-slate-600 block mb-1">Frequency</label>
+                <div class="grid grid-cols-3 gap-2">
+                  ${['one-time', 'weekly', 'monthly'].map(f => `<button onclick="updateRegret('frequency', '${f}')" class="py-2 rounded-xl text-xs font-bold capitalize border ${frequency === f ? 'bg-slate-900 text-white border-slate-900' : 'bg-slate-50 text-slate-600 border-slate-200'}">${f}</button>`).join('')}
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs font-bold mb-1"><span>Time Horizon</span><span class="text-emerald-700">${years} Years</span></div>
+                <input type="range" min="1" max="20" value="${years}" oninput="updateRegret('years', Number(this.value))" class="w-full accent-emerald-600" />
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs font-bold mb-1"><span>Expected Annual Return</span><span class="text-amber-600">${rate}%</span></div>
+                <input type="range" min="8" max="15" value="${rate}" oninput="updateRegret('rate', Number(this.value))" class="w-full accent-amber-500" />
+              </div>
+
+              <button onclick="skipAndSaveToWishlist()" class="w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow-md transition">
+                Skip & Save ${fmtINR(amount)} to Wishlist (+25 XP)
+              </button>
+            </div>
+
+            <!-- Visual Chart -->
+            <div class="xl:col-span-7 bg-slate-900 text-white rounded-3xl p-6 lg:p-8 shadow-xl flex flex-col justify-between">
+              <div>
+                <p class="text-[11px] font-bold uppercase tracking-wider text-amber-400">Opportunity Cost Result</p>
+                <h3 class="text-xl lg:text-2xl font-extrabold mt-1">Skipping "${item}" = <span class="text-emerald-400">${fmtCompact(res.fv)}</span> in ${years} years!</h3>
+              </div>
+
+              <div class="my-8 bg-slate-800/60 border border-slate-700 rounded-2xl p-6 flex items-end justify-around h-56 gap-8">
+                <div class="flex flex-col items-center justify-end h-full flex-1">
+                  <span class="text-xs font-bold text-slate-300 mb-2">${fmtCompact(res.invested)}</span>
+                  <div class="w-full max-w-[110px] bg-slate-500 rounded-t-2xl transition-all duration-300" style="height:${invPct}%"></div>
+                  <span class="text-xs font-semibold text-slate-400 mt-2">Total Invested</span>
+                </div>
+                <div class="flex flex-col items-center justify-end h-full flex-1">
+                  <span class="text-xs font-bold text-emerald-300 mb-2">${fmtCompact(res.fv)}</span>
+                  <div class="w-full max-w-[110px] bg-gradient-to-t from-emerald-600 to-emerald-400 rounded-t-2xl shadow-lg shadow-emerald-500/30 transition-all duration-300" style="height:100%"></div>
+                  <span class="text-xs font-bold text-emerald-300 mt-2">Future Value</span>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-3 gap-3 text-center">
+                <div class="bg-white/5 rounded-2xl p-3"><p class="text-[11px] text-slate-400">Total Invested</p><p class="text-sm font-extrabold mt-0.5">${fmtCompact(res.invested)}</p></div>
+                <div class="bg-white/5 rounded-2xl p-3"><p class="text-[11px] text-slate-400">Wealth Gained</p><p class="text-sm font-extrabold text-amber-400 mt-0.5">+${fmtCompact(res.gain)}</p></div>
+                <div class="bg-emerald-500/20 border border-emerald-500/30 rounded-2xl p-3"><p class="text-[11px] text-emerald-300">Future Value</p><p class="text-sm font-extrabold text-emerald-400 mt-0.5">${fmtCompact(res.fv)}</p></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Wishlists Grid + Add Goal -->
+          <div class="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-sm">
+            <h3 class="text-base font-extrabold text-slate-900 mb-4">Your Wishlist Goals</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-5">
+              ${state.wishlists.map(w => {
+                const pct = Math.min(100, Math.round((w.saved / w.target) * 100));
+                return `
+                  <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/80">
+                    <div class="flex justify-between items-center mb-2"><span class="text-xl">${w.emoji}</span><span class="text-[10px] font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full">${pct}%</span></div>
+                    <p class="font-bold text-slate-900 text-sm">${w.title}</p>
+                    <p class="text-xs text-slate-500 mt-0.5 mb-2">${fmtINR(w.saved)} of ${fmtINR(w.target)}</p>
+                    <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden"><div class="h-full bg-emerald-500 rounded-full" style="width:${pct}%"></div></div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+
+            <form onsubmit="addWishlistGoal(event)" class="flex flex-col sm:flex-row gap-2.5 pt-4 border-t border-slate-100">
+              <input id="goal-title" type="text" placeholder="New goal (e.g., College Fest Ticket)" required class="flex-1 px-3.5 py-2 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:border-emerald-500" />
+              <input id="goal-target" type="number" min="100" placeholder="Target ₹" required class="w-full sm:w-32 px-3.5 py-2 rounded-xl border border-slate-200 text-xs font-bold focus:outline-none focus:border-emerald-500" />
+              <button type="submit" class="px-5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold">+ Add Goal</button>
+            </form>
+          </div>
+        </div>
+      `;
+    }
+
+    function setRegretPreset(item, amount, frequency) {
+      state.regret.item = item;
+      state.regret.amount = amount;
+      state.regret.frequency = frequency;
+      saveState();
+      render();
+    }
+
+    function updateRegret(key, val) {
+      state.regret[key] = val;
+      saveState();
+      render();
+    }
+
+    function skipAndSaveToWishlist() {
+      const amt = Math.max(10, Number(state.regret.amount) || 0);
+      state.savedViaRegret += amt;
+      if (state.wishlists[0]) state.wishlists[0].saved = Math.min(state.wishlists[0].target, state.wishlists[0].saved + amt);
+      state.xp += 25;
+      addActivity(`Skipped "${state.regret.item}"`, `+${fmtINR(amt)} saved · +25 XP`, 'amber');
+      saveState();
+      showToast(`Skipped ${state.regret.item}! Saved ${fmtINR(amt)} & earned +25 XP 🎉`, 'reward');
+      render();
+    }
+
+    function addWishlistGoal(e) {
+      e.preventDefault();
+      const title = document.getElementById('goal-title').value.trim();
+      const target = Number(document.getElementById('goal-target').value);
+      if (!title || !target) return;
+      state.wishlists.push({ id: Date.now(), title, target, saved: 0, emoji: '🎯' });
+      saveState();
+      showToast(`Added goal: ${title}`);
+      render();
+    }
+
+    function renderChallenges() {
+      const { key, dir } = state.leaderboardSort;
+      const q = (state.leaderboardSearch || '').toLowerCase();
+      const filteredSquads = SQUADS
+        .filter(s => s.name.toLowerCase().includes(q) || s.college.toLowerCase().includes(q))
+        .sort((a, b) => (a[key] - b[key]) * (dir === 'desc' ? -1 : 1));
+
+      return `
+        <div class="space-y-6">
+          <div>
+            <h2 class="text-2xl font-extrabold text-slate-900">Challenges & Campus Squads</h2>
+            <p class="text-sm text-slate-500">Test real-life money decisions and climb the college fest leaderboard.</p>
+          </div>
+
+          <div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
+            <div class="xl:col-span-7 space-y-4">
+              ${CHALLENGES.map(ch => {
+                const ans = state.selectedAnswers[ch.id];
+                return `
+                  <div class="bg-white rounded-3xl p-5 border border-slate-200/80 shadow-sm">
+                    <div class="flex justify-between items-center mb-2">
+                      <span class="text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700">${ch.category}</span>
+                      <span class="text-xs font-extrabold text-amber-600">+${ch.xp} XP</span>
+                    </div>
+                    <h3 class="font-extrabold text-slate-900 text-base">${ch.title}</h3>
+                    <p class="text-xs text-slate-600 mt-1 mb-3">${ch.scenario}</p>
+                    <div class="space-y-2">
+                      ${ch.options.map(opt => {
+                        let cls = 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100';
+                        if (ans) {
+                          if (opt.correct) cls = 'bg-emerald-50 border-emerald-500 text-emerald-900';
+                          else if (ans.id === opt.id) cls = 'bg-orange-50 border-orange-400 text-orange-900';
+                          else cls = 'bg-slate-50 border-slate-100 text-slate-400';
+                        }
+                        return `<button ${ans ? 'disabled' : ''} onclick="answerChallenge('${ch.id}', '${opt.id}')" class="w-full text-left p-3 rounded-xl border text-xs font-semibold transition ${cls}">${opt.text}</button>`;
+                      }).join('')}
+                    </div>
+                    ${ans ? `<div class="mt-3 p-3 rounded-xl text-xs border ${ans.correct ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-amber-50 border-amber-200 text-amber-900'}"><strong>${ans.correct ? '🎉 Spot On!' : '💡 Lesson:'}</strong> ${ans.explanation}</div>` : ''}
+                  </div>
+                `;
+              }).join('')}
+            </div>
+
+            <div class="xl:col-span-5">
+              <div class="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-sm sticky top-24">
+                <div class="flex items-center justify-between mb-3">
+                  <h3 class="text-base font-extrabold text-slate-900">Campus Squad Leaderboard</h3>
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">Paper Trading</span>
+                </div>
+                <input type="text" placeholder="Search college or squad..." value="${state.leaderboardSearch || ''}" oninput="state.leaderboardSearch = this.value; render();" class="w-full mb-3 px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:border-emerald-500" />
+                <div class="overflow-x-auto">
+                  <table class="w-full text-left text-xs">
+                    <thead>
+                      <tr class="border-b border-slate-100 text-[10px] uppercase text-slate-400">
+                        <th class="py-2">Squad</th>
+                        <th class="py-2 cursor-pointer" onclick="sortSquads('streak')">Streak ${key === 'streak' ? (dir === 'desc' ? '↓' : '↑') : ''}</th>
+                        <th class="py-2 text-right cursor-pointer" onclick="sortSquads('roi')">ROI % ${key === 'roi' ? (dir === 'desc' ? '↓' : '↑') : ''}</th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100">
+                      ${filteredSquads.map((s, i) => `
+                        <tr class="${s.isUser ? 'bg-emerald-50/70' : ''}">
+                          <td class="py-2.5 pr-2"><p class="font-bold text-slate-900">#${i + 1} ${s.name}</p><p class="text-[10px] text-slate-500">${s.college} · ${s.members} members</p></td>
+                          <td class="py-2.5 font-bold text-amber-600">🔥 ${s.streak}d</td>
+                          <td class="py-2.5 text-right font-extrabold text-emerald-600">+${s.roi}%</td>
+                        </tr>
+                      `).join('')}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function answerChallenge(chId, optId) {
+      const ch = CHALLENGES.find(c => c.id === chId);
+      const opt = ch.options.find(o => o.id === optId);
+      state.selectedAnswers[chId] = opt;
+      state.completedChallenges[chId] = true;
+      state.xp += opt.correct ? ch.xp : 10;
+      addActivity(`Challenge: ${ch.title}`, opt.correct ? `+${ch.xp} XP` : '+10 XP', 'emerald');
+      saveState();
+      showToast(opt.correct ? `Correct! +${ch.xp} XP earned 🏆` : 'Good try! +10 XP for learning 💡', opt.correct ? 'success' : 'info');
+      render();
+    }
+
+    function sortSquads(key) {
+      if (state.leaderboardSort.key === key) {
+        state.leaderboardSort.dir = state.leaderboardSort.dir === 'desc' ? 'asc' : 'desc';
+      } else {
+        state.leaderboardSort.key = key;
+        state.leaderboardSort.dir = 'desc';
+      }
+      render();
+    }
+
+    function renderSimulator() {
+      const stats = getPortfolioStats();
+      const selAsset = state.assets.find(a => a.id === state.selectedAssetId) || state.assets[0];
+      const estAmount = state.orderInputMode === 'amount' ? state.orderValue : state.orderValue * selAsset.price;
+      const estQty = state.orderInputMode === 'qty' ? state.orderValue : state.orderValue / selAsset.price;
+
+      return `
+        <div class="space-y-5">
+          <div class="bg-emerald-50 border border-emerald-200 rounded-2xl px-4 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-emerald-950">
+            <span>🛡️ <strong>Simulated Money — Zero Risk.</strong> Practice investing with virtual ₹10,000 before using real money.</span>
+            <button onclick="resetSimulation()" class="text-xs font-extrabold text-orange-600 hover:underline self-start sm:self-auto">Reset Simulation</button>
+          </div>
+
+          <div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
+            <!-- Watchlist -->
+            <div class="xl:col-span-8 bg-white rounded-3xl p-5 border border-slate-200/80 shadow-sm">
+              <div class="flex items-center justify-between mb-4">
+                <h2 class="text-base font-extrabold text-slate-900">Market Watchlist</h2>
+                <button onclick="simulateTick()" class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-extrabold transition">↻ Refresh Prices</button>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left text-xs">
+                  <thead>
+                    <tr class="border-b border-slate-100 text-[10px] uppercase text-slate-400">
+                      <th class="py-2">Asset</th>
+                      <th class="py-2">7D Trend</th>
+                      <th class="py-2 text-right">Price</th>
+                      <th class="py-2 text-right">24h</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-100">
+                    ${state.assets.map(a => {
+                      const up = a.changePct >= 0;
+                      const sel = a.id === state.selectedAssetId;
+                      return `
+                        <tr onclick="state.selectedAssetId='${a.id}'; render();" class="cursor-pointer transition ${sel ? 'bg-emerald-50/70' : 'hover:bg-slate-50'}">
+                          <td class="py-3 pr-2"><p class="font-bold text-slate-900">${a.name}</p><p class="text-[10px] text-slate-500">${a.symbol} · ${a.type}</p></td>
+                          <td class="py-3">${sparklineSVG(a.history, up ? '#10b981' : '#ea580c')}</td>
+                          <td class="py-3 text-right font-extrabold text-slate-900">₹${a.price}</td>
+                          <td class="py-3 text-right font-bold ${up ? 'text-emerald-600' : 'text-orange-600'}">${up ? '+' : ''}${a.changePct}%</td>
+                        </tr>
+                      `;
+                    }).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Live Order Ticket -->
+            <div class="xl:col-span-4 bg-white rounded-3xl p-5 border border-slate-200/80 shadow-sm space-y-4">
+              <div class="flex justify-between items-center">
+                <div>
+                  <p class="text-[10px] font-bold uppercase text-slate-400">Order Ticket</p>
+                  <h3 class="font-extrabold text-slate-900 text-sm">${selAsset.name}</h3>
+                </div>
+                <span class="font-extrabold text-sm">₹${selAsset.price}</span>
+              </div>
+
+              <div class="grid grid-cols-2 bg-slate-100 p-1 rounded-xl">
+                <button onclick="state.orderType='buy'; render();" class="py-1.5 rounded-lg text-xs font-extrabold ${state.orderType === 'buy' ? 'bg-emerald-600 text-white' : 'text-slate-600'}">BUY</button>
+                <button onclick="state.orderType='sell'; render();" class="py-1.5 rounded-lg text-xs font-extrabold ${state.orderType === 'sell' ? 'bg-orange-500 text-white' : 'text-slate-600'}">SELL</button>
+              </div>
+
+              <div class="flex gap-2 text-[11px]">
+                <button onclick="state.orderInputMode='amount'; state.orderValue=1000; render();" class="flex-1 py-1 rounded-lg border font-bold ${state.orderInputMode === 'amount' ? 'bg-slate-900 text-white border-slate-900' : 'border-slate-200 text-slate-600'}">By ₹ Amount</button>
+                <button onclick="state.orderInputMode='qty'; state.orderValue=5; render();" class="flex-1 py-1 rounded-lg border font-bold ${state.orderInputMode === 'qty' ? 'bg-slate-900 text-white border-slate-900' : 'border-slate-200 text-slate-600'}">By Qty</button>
+              </div>
+
+              <div>
+                <input type="number" min="1" value="${state.orderValue}" oninput="state.orderValue=Number(this.value)||0;" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm font-extrabold focus:outline-none focus:border-emerald-500" />
+                <p class="text-[11px] text-slate-500 mt-1.5 flex justify-between">
+                  <span>Est. ${state.orderInputMode === 'amount' ? 'Units' : 'Total'}:</span>
+                  <strong class="text-slate-800">${state.orderInputMode === 'amount' ? estQty.toFixed(2) + ' units' : fmtINR(estAmount)}</strong>
+                </p>
+                <p class="text-[11px] text-slate-500 flex justify-between">
+                  <span>Available Cash:</span>
+                  <strong class="text-emerald-700">${fmtINR(state.cash)}</strong>
+                </p>
+              </div>
+
+              <button onclick="executeOrder()" class="w-full py-3 rounded-xl font-extrabold text-xs text-white shadow-md transition ${state.orderType === 'buy' ? 'bg-emerald-600 hover:bg-emerald-700' : 'bg-orange-500 hover:bg-orange-600'}">
+                Confirm ${state.orderType.toUpperCase()} Order
+              </button>
+            </div>
+          </div>
+
+          <!-- Holdings & P/L Table -->
+          <div class="bg-white rounded-3xl p-5 border border-slate-200/80 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <h3 class="text-base font-extrabold text-slate-900">Your Holdings & Unrealized P/L</h3>
+              <span class="text-xs font-extrabold ${stats.pnl >= 0 ? 'text-emerald-600' : 'text-orange-600'}">Total P/L: ${stats.pnl >= 0 ? '+' : ''}${fmtINR(stats.pnl)}</span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs">
+                <thead>
+                  <tr class="border-b border-slate-100 text-[10px] uppercase text-slate-400">
+                    <th class="py-2">Asset</th>
+                    <th class="py-2 text-right">Qty</th>
+                    <th class="py-2 text-right">Avg Price</th>
+                    <th class="py-2 text-right">Curr Value</th>
+                    <th class="py-2 text-right">P/L</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                  ${Object.entries(state.holdings).filter(([, p]) => p.qty > 0.001).map(([id, pos]) => {
+                    const a = state.assets.find(x => x.id === id);
+                    if (!a) return '';
+                    const val = a.price * pos.qty;
+                    const pnl = val - pos.avgPrice * pos.qty;
+                    return `
+                      <tr>
+                        <td class="py-2.5 font-bold text-slate-900">${a.name}</td>
+                        <td class="py-2.5 text-right">${pos.qty.toFixed(2)}</td>
+                        <td class="py-2.5 text-right">₹${pos.avgPrice.toFixed(0)}</td>
+                        <td class="py-2.5 text-right font-bold">${fmtINR(val)}</td>
+                        <td class="py-2.5 text-right font-extrabold ${pnl >= 0 ? 'text-emerald-600' : 'text-orange-600'}">${pnl >= 0 ? '+' : ''}${fmtINR(pnl)}</td>
+                      </tr>
+                    `;
+                  }).join('') || '<tr><td colspan="5" class="py-4 text-center text-slate-400">No holdings yet. Buy your first asset above!</td></tr>'}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function executeOrder() {
+      const a = state.assets.find(x => x.id === state.selectedAssetId);
+      const amt = state.orderInputMode === 'amount' ? state.orderValue : state.orderValue * a.price;
+      const qty = state.orderInputMode === 'qty' ? state.orderValue : state.orderValue / a.price;
+      if (amt <= 0 || qty <= 0) return;
+
+      if (state.orderType === 'buy') {
+        if (amt > state.cash) {
+          showToast('Not enough virtual cash!', 'info');
+          return;
+        }
+        state.cash -= amt;
+        const curr = state.holdings[a.id] || { qty: 0, avgPrice: 0 };
+        const newQty = curr.qty + qty;
+        state.holdings[a.id] = { qty: newQty, avgPrice: (curr.qty * curr.avgPrice + amt) / newQty };
+        state.xp += 20;
+        addActivity(`Bought ${qty.toFixed(1)} ${a.symbol}`, `${fmtINR(amt)} · +20 XP`, 'emerald');
+        showToast(`Bought ${fmtINR(amt)} of ${a.symbol} (+20 XP) 📈`);
+      } else {
+        const curr = state.holdings[a.id];
+        if (!curr || curr.qty <= 0) {
+          showToast(`You don't own ${a.symbol} yet.`, 'info');
+          return;
+        }
+        const sellQty = Math.min(qty, curr.qty);
+        const sellAmt = sellQty * a.price;
+        state.cash += sellAmt;
+        curr.qty -= sellQty;
+        if (curr.qty < 0.001) delete state.holdings[a.id];
+        addActivity(`Sold ${sellQty.toFixed(1)} ${a.symbol}`, `${fmtINR(sellAmt)}`, 'slate');
+        showToast(`Sold ${fmtINR(sellAmt)} of ${a.symbol}`);
+      }
+      saveState();
+      render();
+    }
+
+    function simulateTick() {
+      state.assets.forEach(a => {
+        const chg = (Math.random() * 0.06 - 0.025);
+        a.price = Math.max(20, Math.round(a.price * (1 + chg)));
+        a.changePct = Number((chg * 100).toFixed(2));
+        a.history = [...a.history.slice(1), a.price];
+      });
+      saveState();
+      showToast('Simulated live market prices refreshed! 📊');
+      render();
+    }
+
+    function resetSimulation() {
+      state.cash = 10000;
+      state.holdings = {};
+      state.assets = JSON.parse(JSON.stringify(DEFAULT_ASSETS));
+      saveState();
+      showToast('Simulation reset to ₹10,000 virtual cash.', 'info');
+      render();
+    }
+
+    function renderAI() {
+      return `
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 min-h-[560px]">
+          <!-- AI Chat -->
+          <div class="xl:col-span-7 bg-white rounded-3xl border border-slate-200/80 shadow-sm flex flex-col overflow-hidden h-[600px]">
+            <div class="p-4 border-b border-slate-100 bg-slate-50/70 flex items-center gap-3">
+              <div class="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold">🤖</div>
+              <div>
+                <h3 class="font-extrabold text-slate-900 text-sm">AI Money Buddy</h3>
+                <p class="text-[11px] text-emerald-600 font-semibold">Friendly & beginner-first guidance</p>
+              </div>
+            </div>
+            <div class="flex-1 overflow-y-auto p-4 space-y-3 bg-slate-50/50">
+              ${state.chatMessages.map(m => `
+                <div class="flex ${m.sender === 'user' ? 'justify-end' : 'justify-start'}">
+                  <div class="max-w-[82%] px-3.5 py-2.5 rounded-2xl text-xs leading-relaxed whitespace-pre-line shadow-sm ${m.sender === 'user' ? 'bg-emerald-600 text-white rounded-br-sm' : 'bg-white border border-slate-200 text-slate-800 rounded-bl-sm'}">${m.text}</div>
+                </div>
+              `).join('')}
+            </div>
+            <div class="p-4 border-t border-slate-100 bg-white space-y-2.5">
+              <div class="flex flex-wrap gap-1.5">
+                ${['How do I start a ₹100 SIP?', 'Explain compounding simply', '50-30-20 rule for students'].map(q => `
+                  <button onclick="sendChat('${q}')" class="px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[10px] font-bold hover:bg-emerald-100">${q}</button>
+                `).join('')}
+              </div>
+              <form onsubmit="event.preventDefault(); const i = document.getElementById('chat-in'); sendChat(i.value); i.value='';" class="flex gap-2">
+                <input id="chat-in" type="text" placeholder="Ask about SIPs, budgets, or scams..." class="flex-1 px-3.5 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:border-emerald-500" />
+                <button type="submit" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold">Send</button>
+              </form>
+            </div>
+          </div>
+
+          <!-- Scam Scanner -->
+          <div class="xl:col-span-5 bg-white rounded-3xl p-5 border border-slate-200/80 shadow-sm flex flex-col">
+            <h3 class="font-extrabold text-slate-900 text-base">🛡️ Scam Awareness Scanner</h3>
+            <p class="text-xs text-slate-500 mb-3">Paste any suspicious SMS, WhatsApp, or Telegram message.</p>
+
+            <div class="flex flex-wrap gap-1.5 mb-3">
+              ${SAMPLE_SCAMS.map((s, idx) => `<button onclick="useSampleScam(${idx})" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-orange-50 hover:text-orange-700 text-[10px] font-bold text-slate-600">Sample: ${s.label}</button>`).join('')}
+            </div>
+
+            <textarea id="scam-input" rows="5" oninput="state.scamText=this.value;" placeholder="Paste suspicious message here..." class="w-full p-3 rounded-2xl border border-slate-200 text-xs focus:outline-none focus:border-orange-500 resize-none mb-3">${state.scamText || ''}</textarea>
+
+            <button onclick="runScamScan()" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold">Scan for Red Flags</button>
+
+            ${state.scamResult ? `
+              <div class="mt-4 p-4 rounded-2xl border ${state.scamResult.score >= 70 ? 'bg-orange-50 border-orange-200' : state.scamResult.score >= 40 ? 'bg-amber-50 border-amber-200' : 'bg-emerald-50 border-emerald-200'} space-y-2.5">
+                <div class="flex justify-between items-center text-xs font-extrabold">
+                  <span class="${state.scamResult.score >= 70 ? 'text-orange-700' : 'text-emerald-700'}">${state.scamResult.verdict}</span>
+                  <span>Risk Score: ${state.scamResult.score}/100</span>
+                </div>
+                <div class="w-full h-2 bg-white rounded-full overflow-hidden">
+                  <div class="h-full rounded-full ${state.scamResult.score >= 70 ? 'bg-orange-500' : state.scamResult.score >= 40 ? 'bg-amber-500' : 'bg-emerald-500'}" style="width:${state.scamResult.score}%"></div>
+                </div>
+                <ul class="list-disc list-inside text-[11px] text-slate-700 space-y-1">
+                  ${state.scamResult.flags.map(f => `<li>${f}</li>`).join('')}
+                </ul>
+                <p class="text-[10px] text-slate-600 pt-2 border-t border-black/5"><strong>Safety Advice:</strong> Never pay upfront fees or share OTPs. Report scams at <strong>cybercrime.gov.in</strong> (1930).</p>
+              </div>
+            ` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    function sendChat(text) {
+      const msg = (text || '').trim();
+      if (!msg) return;
+      state.chatMessages.push({ sender: 'user', text: msg });
+      const lower = msg.toLowerCase();
+      let reply = 'Great question! Remember: Start Small. Learn Safe. Grow Early. Try testing an impulse purchase in the Regret-o-Meter or a trade in the Simulator!';
+      if (lower.includes('sip') || lower.includes('100')) {
+        reply = 'Starting a ₹100 SIP is super simple! Choose a diversified Nifty 50 Index Fund on a SEBI-registered app once you turn 18, automate ₹100/month, and stay consistent. Try buying NIFTY50 ETF in our Market Simulator first!';
+      } else if (lower.includes('compound')) {
+        reply = 'Compounding is earning returns on your returns—like a snowball! Saving ₹500/month at 12% grows to ~₹1.16 Lakh in 10 years, even though you only put in ₹60,000.';
+      } else if (lower.includes('50-30-20') || lower.includes('50/30/20')) {
+        reply = 'The 50-30-20 rule for students:\n• 50% Needs (travel, food, recharge)\n• 30% Wants (coffee, outings, fun)\n• 20% Future You (savings goals & first SIP)!';
+      }
+      state.chatMessages.push({ sender: 'bot', text: reply });
+      saveState();
+      render();
+    }
+
+    function useSampleScam(idx) {
+      state.scamText = SAMPLE_SCAMS[idx].text;
+      runScamScan();
+    }
+
+    function runScamScan() {
+      const text = (state.scamText || '').toLowerCase();
+      if (!text.trim()) { showToast('Paste a message first!', 'info'); return; }
+      let score = 10;
+      const flags = [];
+      if (/guarantee|sure[- ]?shot|30%|40%|50%|jackpot|double/.test(text)) { score += 35; flags.push('Promises guaranteed/unrealistic returns.'); }
+      if (/telegram|whatsapp|vip channel|dm now/.test(text)) { score += 20; flags.push('Pushes you to unverified Telegram/WhatsApp groups.'); }
+      if (/urgent|blocked today|immediately/.test(text)) { score += 15; flags.push('Uses urgency/fear tactics to rush your decision.'); }
+      if (/fee|deposit|otp|kyc|bit\.ly|click/.test(text)) { score += 25; flags.push('Requests upfront fees, OTPs, or suspicious links.'); }
+      score = Math.min(98, score);
+      if (flags.length === 0) flags.push('No obvious scam keywords found, but always verify independently.');
+      state.scamResult = {
+        score,
+        verdict: score >= 70 ? 'HIGH SCAM RISK' : score >= 40 ? 'Suspicious — Verify' : 'Low Risk',
+        flags
+      };
+      state.xp += 15;
+      saveState();
+      showToast('Scan complete! +15 XP for staying vigilant 🛡️');
+      render();
+    }
+
+    // =========================================================
+    // 5. MAIN RENDER LOOP
+    // =========================================================
+    function render() {
+      renderHeaderAndSidebar();
+      const main = document.getElementById('main-content');
+      if (state.activeTab === 'dashboard') main.innerHTML = renderDashboard();
+      else if (state.activeTab === 'regret') main.innerHTML = renderRegret();
+      else if (state.activeTab === 'challenges') main.innerHTML = renderChallenges();
+      else if (state.activeTab === 'simulator') main.innerHTML = renderSimulator();
+      else if (state.activeTab === 'ai') main.innerHTML = renderAI();
+    }
+
+    window.addEventListener('DOMContentLoaded', render);
+  </script>
+</body>
+</html>
